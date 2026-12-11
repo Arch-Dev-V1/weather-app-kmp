@@ -1,35 +1,35 @@
-# Gradle files
-.gradle/
-build/
-.kotlin/
+# Gradle & Kotlin Multiplatform
+.kotlin
+.gradle
+**/build/
+!src/**/build/
+*.xcframework
+*.xcframework.zip
+kotlin-js-store/
+node_modules/
 
-# Local configuration file (sdk path, etc)
+# Android & Signing Security
 local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
+captures
+.externalNativeBuild
+.cxx
 *.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+*.aab
+*.ap_
 *.jks
 *.keystore
-
-# Google Services (e.g. APIs or Firebase)
 google-services.json
 
-# Android Profiling
-*.hprof
+# IntelliJ / Android Studio
+*.iml
+.idea
+
+# macOS & Xcode
+.DS_Store
+xcuserdata
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
