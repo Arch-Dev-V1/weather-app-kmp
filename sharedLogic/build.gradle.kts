@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.kmmbridge.github)
 }
 
 kotlin {
@@ -65,5 +66,12 @@ kotlin {
         jsMain.dependencies {
             implementation(libs.wrappers.browser)
         }
+    }
+}
+kmmbridge {
+    frameworkName.set("SharedLogic")
+    gitHubReleaseArtifacts()
+    spm(swiftToolVersion = "5.9") {
+        iOS { v("17") }
     }
 }

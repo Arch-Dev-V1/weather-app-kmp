@@ -15,6 +15,7 @@ kotlinxSerializationJson = "1.13.0"
 ktorVersion = "3.6.2"
 lifecycleViewmodelCompose = "2.11.0"
 material3 = "1.13.0"
+kmmbridge = "1.2.1"
 
 [libraries]
 androidx-lifecycle-viewmodelCompose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
@@ -45,3 +46,5 @@ composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMul
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kmmbridge = { id = "co.touchlab.kmmbridge", version.ref = "kmmbridge" }
+kmmbridge-github = { id = "co.touchlab.kmmbridge.github", version.ref = "kmmbridge" }
