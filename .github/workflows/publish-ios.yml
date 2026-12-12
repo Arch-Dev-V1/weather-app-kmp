@@ -35,7 +35,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
       - name: Publish KMMBridge Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./gradlew :sharedLogic:kmmBridgePublish --info
+          ./gradlew :sharedLogic:kmmBridgePublish \
+            -PENABLE_PUBLISHING=true \
+            -PGITHUB_PUBLISH_TOKEN=${{ secrets.GITHUB_TOKEN }} \
+            -PGITHUB_REPO=${{ github.repository }} \
+            --info
