@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SharedLogic",
-            url: "https://github.com{REPO}/releases/download/1.0.4/SharedLogic.xcframework.zip",
-            checksum: "e5cf15b53f318541727c0f8782c9a80aeb9a6f15d231c8d0a42ce499c9c173be"
+            url: "https://github.com/Arch-Dev-V1/weather-app-kmp/releases/download/1.0.5/SharedLogic.xcframework.zip",
+            checksum: "8b6300d3a530308c24115849db40e11113f8898fa84ac0df491bdd37b52e3142"
         )
     ]
 )
