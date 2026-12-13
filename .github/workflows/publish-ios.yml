@@ -1,4 +1,4 @@
-name: Publish SharedLogic XCFramework
+name: Publish SharedLogic SPM
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'sharedLogic/**'
+      - '.github/workflows/publish-ios.yml'
   workflow_dispatch:
 
 permissions:
@@ -29,15 +30,62 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Configure Git User
+      - name: Build XCFramework
+        run: ./gradlew :sharedLogic:assembleSharedLogicReleaseXCFramework
+
+      - name: Zip XCFramework & Compute Checksum
+        id: package
         run: |
+          cd sharedLogic/build/XCFrameworks/release
+          zip -r SharedLogic.xcframework.zip SharedLogic.xcframework
+          CHECKSUM=$(swift package compute-checksum SharedLogic.xcframework.zip)
+          echo "checksum=$CHECKSUM" >> $GITHUB_OUTPUT
+
+          VERSION="1.0.${{ github.run_number }}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Generate Package.swift
+        run: |
+          VERSION="${{ steps.package.outputs.version }}"
+          CHECKSUM="${{ steps.package.outputs.checksum }}"
+          REPO="${{ github.repository }}"
+
+          cat <<EOF > Package.swift
+          // swift-tools-version:5.9
+          import PackageDescription
+
+          let package = Package(
+              name: "SharedLogic",
+              platforms: [.iOS(.v15)],
+              products: [
+                  .library(name: "SharedLogic", targets: ["SharedLogic"])
+              ],
+              targets: [
+                  .binaryTarget(
+                      name: "SharedLogic",
+                      url: "https://github.com",
+                      checksum: "$CHECKSUM"
+                  )
+              ]
+          )
+          EOF
+
+      - name: Commit Package.swift & Tag Release
+        run: |
+          VERSION="${{ steps.package.outputs.version }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add Package.swift
+          git commit -m "Release SharedLogic $VERSION [skip ci]"
+          git tag "$VERSION"
+          git push origin main --tags
 
-      - name: Publish KMMBridge Release
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./gradlew :sharedLogic:kmmBridgePublish \
-            -PENABLE_PUBLISHING=true \
-            -PGITHUB_PUBLISH_TOKEN=${{ secrets.GITHUB_TOKEN }} \
-            -PGITHUB_REPO=${{ github.repository }} \
-            --info
+          VERSION="${{ steps.package.outputs.version }}"
+          gh release create "$VERSION" \
+            sharedLogic/build/XCFrameworks/release/SharedLogic.xcframework.zip \
+            --title "SharedLogic $VERSION" \
+            --notes "Automated XCFramework release for $VERSION"

@@ -1,14 +1,17 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.kotlinSerialization)
-    alias(libs.plugins.kmmbridge.github)
+//    alias(libs.plugins.kmmbridge.github)
 }
 
 kotlin {
+    val xcframeworkName = "SharedLogic"
+    val xcf = XCFramework(xcframeworkName)
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -16,6 +19,7 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "SharedLogic"
             isStatic = true
+            xcf.add(this)
         }
     }
     js {
@@ -68,10 +72,10 @@ kotlin {
         }
     }
 }
-kmmbridge {
-    frameworkName.set("SharedLogic")
-    gitHubReleaseArtifacts()
-    spm(swiftToolVersion = "5.9") {
-        iOS { v("17") }
-    }
-}
+//kmmbridge {
+//    frameworkName.set("SharedLogic")
+//    gitHubReleaseArtifacts()
+//    spm(swiftToolVersion = "5.9") {
+//        iOS { v("17") }
+//    }
+//}
