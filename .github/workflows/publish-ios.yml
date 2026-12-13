@@ -49,7 +49,8 @@ jobs:
           VERSION="${{ steps.package.outputs.version }}"
           CHECKSUM="${{ steps.package.outputs.checksum }}"
           REPO="${{ github.repository }}"
-          DOWNLOAD_URL="https://github.com{REPO}/releases/download/${VERSION}/SharedLogic.xcframework.zip"
+          HOST="https://github.com"
+          DOWNLOAD_URL="$HOST/$REPO/releases/download/$VERSION/SharedLogic.xcframework.zip"
 
           cat <<EOF > Package.swift
           // swift-tools-version:5.9
