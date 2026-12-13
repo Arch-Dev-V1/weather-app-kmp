@@ -49,6 +49,7 @@ jobs:
           VERSION="${{ steps.package.outputs.version }}"
           CHECKSUM="${{ steps.package.outputs.checksum }}"
           REPO="${{ github.repository }}"
+          DOWNLOAD_URL="https://github.com{REPO}/releases/download/${VERSION}/SharedLogic.xcframework.zip"
 
           cat <<EOF > Package.swift
           // swift-tools-version:5.9
@@ -63,7 +64,7 @@ jobs:
               targets: [
                   .binaryTarget(
                       name: "SharedLogic",
-                      url: "https://github.com",
+                      url: "$DOWNLOAD_URL",
                       checksum: "$CHECKSUM"
                   )
               ]
